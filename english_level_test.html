@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10182f">
+<title>English Level Test</title>
+<style>
+:root{--bg:#0b1020;--panel:#141d35;--panel2:#1b2743;--text:#f5f7ff;--muted:#aab6d1;--blue:#7db5ff;--cyan:#8de3e0;--line:#2b3858;--green:#72dfad;--red:#ff8796}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0%,#1a3260 0,transparent 34%),radial-gradient(circle at 100% 20%,#26315a 0,transparent 28%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px 16px 50px}
+.wrap{width:min(850px,100%);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#7db5ff,#8de3e0);color:#10182f;font-size:21px}.pill{font-size:12px;color:#bcd8ff;border:1px solid #38517b;padding:7px 11px;border-radius:999px;background:#172541}
+.hero{border:1px solid #304263;border-radius:28px;padding:clamp(24px,5vw,42px);background:linear-gradient(135deg,rgba(31,51,87,.96),rgba(19,28,52,.96));box-shadow:0 22px 60px #0004;overflow:hidden;position:relative}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.hero h1{font-size:clamp(34px,7vw,54px);line-height:1.02;margin:13px 0 12px;letter-spacing:-1.8px}.hero h1 span{color:var(--blue)}.sub{color:#c0cbe1;line-height:1.65;max-width:610px;margin:0}.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.stats span{font-size:12px;color:#d9e7ff;background:#ffffff0c;border:1px solid #ffffff18;border-radius:10px;padding:8px 11px}
+.section{margin-top:25px}.section h2{font-size:19px;margin:0 0 7px}.hint{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 15px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.level{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:19px;text-align:left;color:var(--text);cursor:pointer;transition:.2s;min-height:155px}.level:hover{transform:translateY(-3px);border-color:var(--blue);background:var(--panel2)}.level .tag{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--blue)}.level h3{font-size:25px;margin:9px 0 5px}.level p{font-size:13px;line-height:1.5;color:var(--muted);margin:0}.level .arrow{float:right;color:var(--cyan);font-size:20px}
+.card{background:rgba(20,29,53,.96);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,27px);margin-top:22px;box-shadow:0 16px 45px #0003}.hidden{display:none!important}.quizhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.leveltag{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1px}.counter{font-size:13px;color:var(--muted)}.progress{height:7px;background:#293653;border-radius:99px;overflow:hidden;margin:16px 0 22px}.bar{height:100%;width:0;background:linear-gradient(90deg,#7db5ff,#8de3e0);transition:width .25s}
+.question{font-size:clamp(19px,4vw,24px);line-height:1.4;margin:0 0 17px}.context{background:#0e1730;border:1px solid #29395d;border-radius:14px;padding:14px;color:#d8e3fa;line-height:1.65;font-size:14px;margin:0 0 17px;white-space:pre-line}.options{display:grid;gap:10px}.option{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:#182440;border:1px solid #304061;border-radius:13px;padding:13px 14px;color:var(--text);font-size:14px;cursor:pointer;transition:.15s}.option:hover{border-color:#7db5ff}.option.selected{border-color:var(--blue);background:#21385e}.letter{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:8px;background:#2a3a5d;color:#cfe2ff;font-size:12px;font-weight:800}.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:800;font-size:14px;cursor:pointer}.primary{background:linear-gradient(135deg,#8dbdff,#8de3e0);color:#10182f}.secondary{background:#263451;color:#dce7fb}.btn:disabled{opacity:.4;cursor:not-allowed}.smallnote{color:var(--muted);font-size:12px}
+.resulttop{text-align:center;padding:10px 0 18px}.scorecircle{width:142px;height:142px;border-radius:50%;margin:18px auto;display:grid;place-items:center;background:radial-gradient(circle at center,#172541 57%,transparent 59%),conic-gradient(var(--cyan) var(--pct),#2b3858 0);font-size:31px;font-weight:850}.scorecircle small{font-size:12px;color:var(--muted);display:block;text-align:center;font-weight:600}.resulttop h2{font-size:27px;margin:5px}.resulttop p{color:var(--muted);margin:8px auto;max-width:540px;line-height:1.55}.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.resultbox{background:#101a32;border:1px solid var(--line);border-radius:15px;padding:15px}.resultbox h3{font-size:14px;margin:0 0 12px}.skill{margin:11px 0}.skillline{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:6px;color:#dbe5f8}.track{height:6px;background:#293653;border-radius:9px;overflow:hidden}.fill{height:100%;border-radius:9px;background:linear-gradient(90deg,#7db5ff,#8de3e0)}.feedback{font-size:13px;color:#c1cce2;line-height:1.6}.feedback ul{padding-left:18px;margin:7px 0}.review{margin-top:18px}.review details{border-bottom:1px solid var(--line);padding:12px 0}.review summary{cursor:pointer;font-size:14px}.correct{color:var(--green)}.wrong{color:var(--red)}.footer{text-align:center;color:#71809f;font-size:12px;margin-top:22px;line-height:1.6}
+@media(max-width:620px){body{padding:14px 12px 35px}.levels{grid-template-columns:1fr}.level{min-height:auto}.level p{max-width:340px}.top{margin-bottom:15px}.pill{font-size:10px}.resultgrid{grid-template-columns:1fr}.actions{align-items:stretch}.actions .btn{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand"><div class="logo">文</div><span>ENGLISH LAB</span></div><span class="pill">LEARN • PRACTICE • IMPROVE</span></header>
+  <section class="hero">
+    <div class="eyebrow">Your English journey starts here</div>
+    <h1>Find your <span>English level.</span></h1>
+    <p class="sub">Pon a prueba tu inglés con ejercicios de gramática, vocabulario, lectura y conversaciones de la vida real. Elige un nivel y descubre qué haces bien y qué puedes mejorar.</p>
+    <div class="stats"><span>✦ 15 preguntas por prueba</span><span>◷ 5–10 minutos</span><span>✓ Resultados al instante</span></div>
+  </section>
+  <main id="home" class="section">
+    <h2>Choose your level</h2><p class="hint">Selecciona el nivel que quieres practicar. No necesitas registrarte.</p>
+    <div class="levels">
+      <button class="level" data-level="A1"><span class="arrow">↗</span><div class="tag">BEGINNER</div><h3>A1</h3><p>Inglés básico: presentaciones, frases simples y vocabulario cotidiano.</p></button>
+      <button class="level" data-level="A2"><span class="arrow">↗</span><div class="tag">ELEMENTARY</div><h3>A2</h3><p>Situaciones comunes, pasado, futuro y conversaciones sencillas.</p></button>
+      <button class="level" data-level="B1"><span class="arrow">↗</span><div class="tag">INTERMEDIATE</div><h3>B1</h3><p>Opiniones, textos más largos y estructuras gramaticales intermedias.</p></button>
+    </div>
+  </main>
+  <section id="quiz" class="card hidden">
+    <div class="quizhead"><span class="leveltag" id="quizLevel">A1 · BEGINNER</span><span class="counter" id="counter">Question 1 of 15</span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="smallnote" id="category">GRAMMAR</div>
+    <h2 class="question" id="question"></h2>
+    <div id="context" class="context hidden"></div>
+    <div class="options" id="options"></div>
+    <div class="actions"><button class="btn secondary" id="exit">← Salir</button><button class="btn primary" id="next" disabled>Siguiente →</button></div>
+  </section>
+  <section id="results" class="card hidden">
+    <div class="resulttop"><div class="eyebrow">TEST COMPLETED</div><div class="scorecircle" id="scoreCircle"><div><span id="score">0/15</span><small id="percent">0%</small></div></div><h2 id="resultTitle">¡Buen trabajo!</h2><p id="resultMessage"></p></div>
+    <div class="resultgrid">
+      <div class="resultbox"><h3>✦ Tus habilidades</h3><div id="skills"></div></div>
+      <div class="resultbox"><h3>↗ Tu análisis</h3><div id="analysis" class="feedback"></div></div>
+    </div>
+    <div class="review"><h3>Revisión de respuestas</h3><div id="review"></div></div>
+    <div class="actions"><button class="btn secondary" id="homeBtn">← Inicio</button><button class="btn primary" id="retry">Volver a intentar ↻</button></div>
+    <p class="smallnote" style="margin-top:16px">Este resultado es orientativo y no equivale a una certificación oficial del MCER/CEFR.</p>
+  </section>
+  <footer class="footer">ENGLISH LAB · Practice a little every day.<br>Una prueba para aprender, no para tener miedo a equivocarte.</footer>
+</div>
+<script>
+const bank={
+A1:[
+["Grammar","She ___ my sister.",["am","is","are"],1],
+["Vocabulary","What does “apple” mean?",["Manzana","Naranja","Pan"],0],
+["Conversation","Someone asks: “How are you?” What can you answer?",["I'm fine, thanks!","I'm 13 years old.","Good night!"],0],
+["Grammar","Choose the correct sentence.",["He have a dog.","He has a dog.","He haves a dog."],1],
+["Reading","Tom is 12 years old. He lives in London and likes football. Where does Tom live?",["New York","London","Madrid"],1],
+["Vocabulary","What is the opposite of “big”?",["Small","Tall","Long"],0],
+["Grammar","I ___ a student.",["is","are","am"],2],
+["Conversation","You meet someone for the first time. What can you say?",["Nice to meet you!","See you yesterday!","I'm sleeping."],0],
+["Vocabulary","Which word is a color?",["Quickly","Blue","Chair"],1],
+["Grammar","They ___ football every Saturday.",["plays","playing","play"],2],
+["Reading","Anna gets up at 7 a.m. She eats breakfast and goes to school. What does she do after breakfast?",["She goes to school.","She goes to bed.","She watches a movie."],0],
+["Conversation","Someone asks: “What's your name?”",["I'm hungry.","My name is Alex.","I'm from Monday."],1],
+["Grammar","There ___ two cats in the garden.",["is","are","am"],1],
+["Vocabulary","What does “hungry” mean?",["Tired","Happy","Hungry"],2],
+["Grammar","Choose the correct question.",["Where you live?","Where do you live?","Where does you live?"],1],
+["Grammar","My brother ___ 10 years old.",["is","are","am"],0],
+["Vocabulary","Which one is a day of the week?",["January","Tuesday","Summer"],1],
+["Conversation","How do you say goodbye?",["Goodbye!","Good morning!","Thank you!"],0],
+["Grammar","I have ___ orange.",["a","an","the"],1],
+["Reading","Lucy has two cats and one dog. How many pets does she have?",["Two","Three","Four"],1],
+["Vocabulary","What is the opposite of “hot”?",["Cold","Warm","Fast"],0],
+["Grammar","We ___ from Colombia.",["is","am","are"],2],
+["Conversation","“Thank you!” —",["You're welcome!","I'm twelve.","Good night!"],0],
+["Grammar","He ___ like coffee.",["don't","doesn't","isn't"],1]
+],
+A2:[
+["Grammar","Yesterday, I ___ to the park.",["go","went","gone"],1],
+["Vocabulary","What does “although” mean?",["Aunque","Por eso","Antes"],0],
+["Conversation","Your friend says: “I'm really tired.” What is a natural response?",["You should get some rest.","I am 15 years.","Where tired?"],0],
+["Grammar","She has lived here ___ 2020.",["for","since","during"],1],
+["Reading","Mia missed the bus, so she decided to walk to school. It took her 25 minutes. Why did Mia walk?",["She missed the bus.","She wanted exercise.","The school was closed."],0],
+["Grammar","If it rains, we ___ at home.",["stay","will stay","stayed"],1],
+["Vocabulary","What is the meaning of “borrow”?",["To lend something","To ask to use something temporarily","To buy something"],1],
+["Conversation","Someone asks: “Would you mind opening the window?”",["Not at all.","Yes, I am a window.","I don't opening."],0],
+["Grammar","This book is ___ than the other one.",["interesting","more interesting","most interesting"],1],
+["Reading","James wanted to save money for a new phone, so he stopped buying snacks every day. What was his goal?",["Buy a new phone","Open a snack shop","Travel abroad"],0],
+["Grammar","I ___ studying when you called.",["am","was","were"],1],
+["Vocabulary","Choose the closest meaning of “quickly”.",["Slowly","Fast","Carefully"],1],
+["Conversation","Your friend says: “I passed my exam!”",["That's great! Congratulations!","I'm sorry to hear that.","Never mind."],0],
+["Grammar","You ___ smoke here. It's prohibited.",["don't have to","mustn't","should"],1],
+["Grammar","I enjoy ___ English.",["learn","to learning","learning"],2],
+["Vocabulary","What does “crowded” mean?",["Full of people","Very quiet","Extremely cheap"],0],
+["Grammar","Have you ever ___ sushi?",["eat","ate","eaten"],2],
+["Conversation","You want someone to repeat something politely. You say:",["Could you say that again, please?","Say again now.","What you said?"],0],
+["Reading","The train was delayed because of heavy rain. What happened to the train?",["It arrived late.","It was cancelled forever.","It left early."],0],
+["Grammar","There isn't ___ milk in the fridge.",["some","any","many"],1],
+["Vocabulary","A “neighbour” is someone who:",["Lives near you","Works at a hospital","Teaches you"],0],
+["Grammar","When I was younger, I ___ play outside every day.",["used to","use to","am used"],0],
+["Conversation","“Would you like to join us for dinner?”",["I'd love to, thanks!","I like dinner yesterday.","No, I am dinner."],0],
+["Grammar","I have been waiting ___ two hours.",["since","for","from"],1]
+],
+B1:[
+["Grammar","If I had more free time, I ___ another language.",["learn","would learn","will learned"],1],
+["Vocabulary","What does “reliable” mean?",["Someone you can trust","Someone who is always late","Someone who is angry"],0],
+["Conversation","A friend says: “I don't think I'll get the job.” What is a supportive reply?",["You never know. I'm sure you'll do your best.","That's impossible, stop trying.","I got a sandwich."],0],
+["Grammar","By the time we arrived, the film ___.",["already started","had already started","has already start"],1],
+["Reading","Although Leo was nervous about speaking in public, he joined the debate club. After a few weeks, he felt much more confident. What changed?",["He became more confident.","He stopped going to school.","He disliked speaking even more."],0],
+["Grammar","The report ___ by the manager yesterday.",["was written","wrote","has writing"],0],
+["Vocabulary","Choose the closest meaning of “to figure out”.",["To understand or solve something","To forget something","To make something worse"],0],
+["Conversation","Someone says: “I see your point, but I disagree.” What does this mean?",["They understand but have a different opinion.","They completely agree.","They didn't hear anything."],0],
+["Grammar","I'm looking forward to ___ you.",["see","seeing","saw"],1],
+["Reading","The city introduced bike lanes to reduce traffic and encourage healthier transport. What is one purpose of the bike lanes?",["To encourage cycling","To increase car traffic","To close public parks"],0],
+["Grammar","You look exhausted. You ___ have stayed up so late.",["shouldn't","mustn't","wouldn't"],0],
+["Vocabulary","What does “eventually” mean?",["In the end, after some time","Immediately","Never"],0],
+["Conversation","You didn't understand someone's explanation. What is the most natural response?",["Could you go over that again, please?","I don't understand nothing ever.","Explain yourself now."],0],
+["Grammar","Despite ___ tired, she finished the project.",["being","was","be"],0],
+["Grammar","I wish I ___ more confident when speaking English.",["am","were","will be"],1],
+["Vocabulary","What does “to avoid” mean?",["To stay away from something","To look forward to something","To take care of something"],0],
+["Grammar","She suggested ___ a different route.",["take","taking","to taking"],1],
+["Reading","The company allowed employees to work remotely twice a week. This improved morale, although some teams found communication more difficult. What is the main idea?",["Remote work had both benefits and challenges.","Nobody wanted to work remotely.","Communication became unnecessary."],0],
+["Conversation","Your classmate apologises for being late. You reply:",["No worries. It happens.","I am apology.","You late yesterday?"],0],
+["Grammar","Unless you ___ now, you'll miss the bus.",["leave","will leave","left"],0],
+["Vocabulary","A “challenge” is:",["Something difficult that tests your ability","A guaranteed success","A type of holiday"],0],
+["Grammar","The woman ___ lives next door is a doctor.",["which","who","where"],1],
+["Conversation","You want to politely disagree in a discussion:",["I understand your point, but I see it differently.","You're completely wrong, obviously.","I no agree you."],0],
+["Grammar","He asked me where I ___.",["live","lived","am live"],1]
+]};
+const labels={A1:"BEGINNER",A2:"ELEMENTARY",B1:"INTERMEDIATE"};
+let level="",questions=[],answers={},index=0;
+const $=id=>document.getElementById(id);
+function shuffle(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(l){level=l;questions=shuffle(bank[l]).slice(0,15);answers={};index=0;$("home").classList.add("hidden");$("results").classList.add("hidden");$("quiz").classList.remove("hidden");$("quizLevel").textContent=l+" · "+labels[l];render()}
+function render(){let q=questions[index];$("counter").textContent=`Question ${index+1} of 15`; $("bar").style.width=((index)/15*100)+"%";$("category").textContent=q[0].toUpperCase();$("question").textContent=q[1];$("context").classList.add("hidden");$("context").textContent="";$("options").innerHTML="";q[2].forEach((opt,i)=>{let b=document.createElement("button");b.className="option"+(answers[index]===i?" selected":"");b.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span><span></span>`;b.querySelector("span:last-child").textContent=opt;b.addEventListener("click",()=>{answers[index]=i;render()});$("options").appendChild(b)});$("next").disabled=answers[index]===undefined;$("next").textContent=index===14?"Finish test ✓":"Siguiente →";$("exit").onclick=()=>{if(confirm("¿Quieres salir de la prueba? Se perderá tu progreso.")){ $("quiz").classList.add("hidden");$("home").classList.remove("hidden")}}}
+$("next").addEventListener("click",()=>{if(answers[index]===undefined)return;if(index<14){index++;render()}else finish()});
+function finish(){let total=0,skills={};questions.forEach((q,i)=>{if(!skills[q[0]])skills[q[0]]={ok:0,total:0};skills[q[0]].total++;if(answers[i]===q[3]){total++;skills[q[0]].ok++}});let pct=Math.round(total/15*100);$("quiz").classList.add("hidden");$("results").classList.remove("hidden");$("score").textContent=total+"/15";$("percent").textContent=pct+"%";$("scoreCircle").style.setProperty("--pct",pct+"%");let title=total>=13?"Outstanding work!":total>=10?"Good job!":total>=7?"You're making progress!":"A fresh start!";$("resultTitle").textContent=title;$("resultMessage").textContent=total>=13?"Tienes un dominio muy sólido de los contenidos de esta prueba. ¡Sigue avanzando!":total>=10?"Vas por buen camino. Ya manejas varios temas, y con práctica puedes ganar más seguridad.":total>=7?"Tienes una base sobre la que construir. Revisa tus errores y vuelve a intentarlo.":"No pasa nada: equivocarse es parte de aprender. Repasa los temas y prueba de nuevo.";
+let entries=Object.entries(skills).sort((a,b)=>b[1].ok/b[1].total-a[1].ok/a[1].total);$("skills").innerHTML=entries.map(([name,s])=>`<div class="skill"><div class="skillline"><span>${name}</span><strong>${s.ok}/${s.total}</strong></div><div class="track"><div class="fill" style="width:${s.ok/s.total*100}%"></div></div></div>`).join("");
+let strong=entries.filter(([n,s])=>s.ok/s.total>=.7),weak=entries.filter(([n,s])=>s.ok/s.total<.7);$("analysis").innerHTML=`<strong class="correct">Puntos fuertes</strong><ul>${strong.length?strong.map(([n,s])=>`<li>${n}: ${s.ok} de ${s.total} correctas.</li>`).join(""):"<li>Aún no hay una categoría destacada. ¡Puedes desarrollarlas todas!</li>"}</ul><strong class="wrong">Para mejorar</strong><ul>${weak.length?weak.map(([n,s])=>`<li>${n}: practica más este tipo de ejercicio.</li>`).join(""):"<li>¡Todas tus categorías alcanzaron el 70% o más!</li>"}</ul>`;
+$("review").innerHTML=questions.map((q,i)=>{let ok=answers[i]===q[3];return `<details><summary><span class="${ok?"correct":"wrong"}">${ok?"✓":"✕"} </span>Pregunta ${i+1} · ${q[0]}</summary><p style="font-size:14px;line-height:1.5">${q[1]}</p><p class="smallnote">Tu respuesta: <strong>${q[2][answers[i]]}</strong></p>${ok?"":`<p class="smallnote correct">Respuesta correcta: ${q[2][q[3]]}</p>`}</details>`}).join("");
+}
+$("homeBtn").addEventListener("click",()=>{$("results").classList.add("hidden");$("home").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})});$("retry").addEventListener("click",()=>start(level));document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>start(b.dataset.level)));
+</script>
+</body>
+</html>
